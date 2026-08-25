@@ -8,6 +8,11 @@ class Settings(BaseSettings):
     bird_dev_root: Path = Path("/Users/chiwang/Mydesk/textosql/dev_20240627/dev_databases")# isnt that in .env?
     postgres_dsn: str = "postgresql+psycopg://postgres:postgres@localhost:5432/text2sql"
 
+    openai_base_url: str = "http://127.0.0.1:1234/v1"
+    openai_api_key: str = "lm-studio"
+    chat_model: str = "qwen/qwen3.6-35b-a3b"
+    openai_timeout_seconds: float = 180.0
+
     model_config = SettingsConfigDict(env_file = ".env", env_file_encoding = "utf-8")
 
 
