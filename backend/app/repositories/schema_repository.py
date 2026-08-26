@@ -112,3 +112,4 @@ def _table_to_dict(table: DbTable) -> dict[str, Any]:
             for column in table.columns
         ],
     }
+schema_repository = SchemaRepository()
