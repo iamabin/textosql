@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     openai_api_key: str = "lm-studio"
     chat_model: str = "qwen/qwen3.6-35b-a3b"
     openai_timeout_seconds: float = 180.0
+    embedding_model: str = "text-embedding-bge-large-en-v1.5"
+    embedding_dimensions: int = 1024
+
 
     model_config = SettingsConfigDict(env_file = ".env", env_file_encoding = "utf-8")
 
