@@ -8,3 +8,8 @@ class AgentState(TypedDict, total=False):
     multi_turn_context: str
     rewrite_query: str
     evidence: str
+    table_candidates: list[dict[str, Any]]
+    column_candidates: list[dict[str, Any]]
+    table_relation: dict[str, Any]
+    schema_context: dict[str, Any]
+
