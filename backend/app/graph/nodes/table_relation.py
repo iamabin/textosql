@@ -3,7 +3,7 @@ from app.graph.state import AgentState
 
 from app.repositories.schema_repository import schema_repository
 
-async def table_relation_nodes(state:AgentState)-> AgentState:
+async def table_relation_node(state:AgentState)-> AgentState:
 
     database_id = state.get("database_id", "")
     table_candidates = state.get("table_candidates", [])
@@ -12,7 +12,7 @@ async def table_relation_nodes(state:AgentState)-> AgentState:
     all_candidates = table_candidates + column_candidates
 
     scored: dict[str, float] = {}
-
+    ## de repeat table_id and only keep the highest score
     for candidate in all_candidates:
         table_id = candidate.get("table_id")
         if not table_id:
