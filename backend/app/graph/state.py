@@ -12,4 +12,5 @@ class AgentState(TypedDict, total=False):
     column_candidates: list[dict[str, Any]]
     table_relation: dict[str, Any]
     schema_context: dict[str, Any]
+    feasibility: dict[str, Any]
 
