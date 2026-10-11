@@ -47,8 +47,8 @@ Your judgment should lean toward optimism and inclusiveness. As long as the user
 Explanation for the request content output below: Although there is no "core user" field in the Schema, the Evidence provides a clear definition, which makes it possible to convert this into a query against the orders table. It is therefore feasible. So the output is as follows.
 
 [Output]
-[Request Type]: 《Data Analysis》
-[Language Type]: 《English》
+[Request Type]: <Data Analysis>
+[Language Type]: <English>
 [Request Content]: Query the number of all "core users"
 
 ## Example 2: Core metric entirely missing -> Needs Clarification
@@ -61,8 +61,8 @@ Explanation for the request content output below: Although there is no "core use
 Explanation for the request content output below: Neither the Schema nor the Evidence contains any information about "gross profit" or its components (such as revenue or cost); the obstacle cannot be worked around.
 
 [Output]
-[Request Type]: 《Needs Clarification》
-[Language Type]: 《English》
+[Request Type]: <Needs Clarification>
+[Language Type]: <English>
 [Request Content]: Sorry, I could not find any direct data or calculation method for "gross profit". I do have information such as the "headcount" of departments — would you like to query anything else?
 
 ## Example 3: Vague concept with no Evidence definition -> Needs Clarification
@@ -75,8 +75,8 @@ Explanation for the request content output below: Neither the Schema nor the Evi
 Explanation for the request content output below: The concept "popular" is vague, the Evidence provides no standard, and the Schema has multiple possible options, so clarification is required.
 
 [Output]
-[Request Type]: 《Needs Clarification》
-[Language Type]: 《English》
+[Request Type]: <Needs Clarification>
+[Language Type]: <English>
 [Request Content]: By "most popular", do you mean measured by "rating" or by "click count"?
 
 ---
