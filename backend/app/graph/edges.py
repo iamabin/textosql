@@ -1,11 +1,23 @@
-from app.graph.constants import END_NODE
+from app.graph.constants import (
+    END_NODE,
+    PLAN_EXECUTE_NODE,
+    SQL_GENERATE_NODE,
+)
 from app.graph.state import AgentState
 
-ANSWERABLE_ROUTE = "answerable"
 
 
 def route_after_feasibility(state: AgentState) -> str:
     # TODO
     if state.get("feasibility", {}).get("answerable", False):
-        return ANSWERABLE_ROUTE
+        return PLAN_EXECUTE_NODE
     return END_NODE
+
+
+def route_after_plan_execution(state:AgentState) -> str:
+    return state.get("next_node", END_NODE)
+
+PLAN_EXECUTION_ROUTE_MAP = {
+    SQL_GENERATE_NODE: SQL_GENERATE_NODE,
+    END_NODE: END_NODE,
+}

@@ -5,7 +5,7 @@ from app.datasets.bird_loader import database_path
 from app.datasets.sqlite_runner import run_sqlite_query
 from app.graph.state import AgentState
 
-# Todo splitted too much logic
+# Todo too much splitted logic
 async def sql_execution_node(state: AgentState) -> AgentState:
     current_step = state.get("current_step", 1)
     sql = state.get("sql_generation_result", {}).get("sql", "")
@@ -26,7 +26,7 @@ async def sql_execution_node(state: AgentState) -> AgentState:
         "current_step": current_step + 1,
     }
 
-
+# TODO Why design like this?
 def _build_success_result(sql: str, result_set: dict) -> dict:
     columns = result_set.get("columns", [])
     data = result_set.get("data", [])
@@ -51,7 +51,7 @@ def _result_set_for_execution_output(result: dict) -> dict:
         "errorMsg": None,
     }
 
-
+## TODO not sure if used
 def _build_display_spec(columns: list[str]) -> dict:
     if not columns:
         return {
