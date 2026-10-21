@@ -15,6 +15,12 @@ class Settings(BaseSettings):
     embedding_model: str = "text-embedding-bge-large-en-v1.5"
     embedding_dimensions: int = 1024
 
+    # Python sandbox
+    python_sandbox_mode: str = "docker"
+    python_docker_image: str = "continuumio/anaconda3:latest"
+    python_docker_memory_limit: str = "512m"
+    python_timeout_seconds: int = 60
+
 
     model_config = SettingsConfigDict(env_file = ".env", env_file_encoding = "utf-8")
 
