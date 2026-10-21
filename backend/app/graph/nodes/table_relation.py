@@ -34,7 +34,7 @@ async def table_relation_node(state:AgentState)-> AgentState:
     for table_id , score in ranked[:6]:
         table_ids.append(table_id)
 
-    tables = schema_repository.find_tables_with_columns(
+    tables_with_columns = schema_repository.find_tables_with_columns(
         database_id,
         table_ids,
     )
@@ -43,14 +43,10 @@ async def table_relation_node(state:AgentState)-> AgentState:
         table_ids,
     )
     # Collect the candidate tables and all table IDs involved in the foreign keys
-    expanded_table_id_set = set()
+    expanded_table_id_set = set(table_ids)
 
 
-    for table in tables:
-        table_id = table.get("table_id")
 
-        if table_id is not None:
-            expanded_table_id_set.add(table_id)
 
     for foreign_key in foreign_keys:
         source_table_id = foreign_key.get("source_table_id")
@@ -62,24 +58,23 @@ async def table_relation_node(state:AgentState)-> AgentState:
         if target_table_id is not None:
             expanded_table_id_set.add(target_table_id)
 
-    expanded_table_ids = sorted(expanded_table_id_set)
 
-    if expanded_table_ids and set(expanded_table_ids) != set(table_ids):
-        tables = schema_repository.find_tables_with_columns(
+    if set(expanded_table_id_set) != set(table_ids):
+        tables_with_columns = schema_repository.find_tables_with_columns(
             database_id,
-            expanded_table_ids,
+            expanded_table_id_set,
         )
     columns = []
 
-    for table in tables:
+    for table in tables_with_columns:
         table_columns = table.get("columns", [])
 
         for column in table_columns:
             columns.append(column)
-
+## TODO redundant columns
     relation = {
         "database_id": database_id,
-        "tables": tables,
+        "tables": tables_with_columns,
         "columns": columns,
         "foreign_keys": foreign_keys,
     }

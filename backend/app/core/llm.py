@@ -57,7 +57,7 @@ def json_schema_format(model_cls: type[BaseModel]) -> dict[str, Any]:
         },}
     return temp
 
-
+## TODO seems redundant
 def parse_model(text:str, model_cls:type[ModelT]) -> ModelT:
     try:
         return model_cls.model_validate(json.loads(text))

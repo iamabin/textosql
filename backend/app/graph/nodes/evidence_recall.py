@@ -1,6 +1,5 @@
 from app.core.llm import chat_text, json_schema_format, parse_model
 
-
 from app.core.prompt_loader import render_prompt
 
 from app.graph.state import AgentState
@@ -11,26 +10,28 @@ from app.retrieval.vector_store import vector_store
 from app.schemas.node_outputs import EvidenceQueryRewriteResult
 
 
+async def evidence_recall_node(state: AgentState) -> AgentState:
 
-
-async def evidence_recall_node(state:AgentState) -> AgentState:
+    ##
     question = state["input"]
 
-    prompt = render_prompt( "evidence_query_rewrite.md",
-        {
-            "multi_turn": state.get("multi_turn_context", "(None)"),
-            "latest_query": question,
-            "format": '{"standalone_query": "The independent question after rewrite"}',
-        },
-    )
-
+    prompt = render_prompt("evidence_query_rewrite.md",
+                           {
+                               "multi_turn": state.get("multi_turn_context", "(None)"),
+                               "latest_query": question,
+                               "format": '{"standalone_query": "The independent question after rewrite"}',
+                           },
+                           )
+    ## TODO later changed to langchain method
     response = await chat_text(
         prompt,
         response_format=json_schema_format(EvidenceQueryRewriteResult)
-    )# now we have the JSON format rewrite query wrapped in a string
+    )  # now we have the JSON format rewrite query wrapped in a string
     # Parse the JSON response into an EvidenceQueryRewriteResult object
+    # TODO seems redundant why not just get from response
     parsed = parse_model(response, EvidenceQueryRewriteResult)
     rewrite_query = parsed.query
+
     if not rewrite_query:
         raise ValueError("Failed to rewrite query")
     evidence = await _retrieve_evidence(
@@ -61,6 +62,7 @@ async def _retrieve_evidence(rewrite_query: str, database_id: str) -> str:
     ).strip()
     question_ids = []
 
+    # Get ids for questions
     for doc in question_docs:
         knowledge_id = doc.get("metadata", {}).get("knowledgeId")
 
@@ -70,7 +72,7 @@ async def _retrieve_evidence(rewrite_query: str, database_id: str) -> str:
     questions = knowledge_repository.find_questions_by_ids(question_ids)
 
     question_lines = []
-
+    # Get questions and answers by ids and format them
     for item in questions:
         line = (
             f"from：{item['database_id']} "

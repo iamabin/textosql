@@ -4,6 +4,10 @@ from app.graph.state import AgentState
 from app.retrieval.vector_store import vector_store
 
 async def schema_recall_node(state: AgentState) -> AgentState:
+    # Retrieve candidate tables and columns relevant to the query
+    # within the selected database.
+
+
     database_id = state.get("database_id", "california_schools")
     query = state.get("rewrite_query", state.get("input", ""))
     table_candidates = await vector_store.search(
