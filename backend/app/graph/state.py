@@ -19,3 +19,6 @@ class AgentState(TypedDict, total=False):
     execution_outputs: dict[str, Any]
     sql_generation_result: dict[str, Any]
     sql_execution_result: dict[str, Any]
+    python_generation_result: dict[str, Any]
+    python_execution_result: dict[str, Any]
+    python_result: dict[str, Any]

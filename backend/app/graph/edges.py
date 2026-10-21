@@ -1,6 +1,8 @@
+
 from app.graph.constants import (
     END_NODE,
     PLAN_EXECUTE_NODE,
+    PYTHON_GENERATE_NODE,
     SQL_GENERATE_NODE,
 )
 from app.graph.state import AgentState
@@ -19,5 +21,6 @@ def route_after_plan_execution(state:AgentState) -> str:
 
 PLAN_EXECUTION_ROUTE_MAP = {
     SQL_GENERATE_NODE: SQL_GENERATE_NODE,
+    PYTHON_GENERATE_NODE: PYTHON_GENERATE_NODE,
     END_NODE: END_NODE,
 }

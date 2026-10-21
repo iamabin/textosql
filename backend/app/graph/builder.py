@@ -7,6 +7,9 @@ from app.graph.constants import (
     EVIDENCE_RECALL_NODE,
     FEASIBILITY_ASSESSMENT_NODE,
     PLAN_EXECUTE_NODE,
+    PYTHON_ANALYZE_NODE,
+    PYTHON_EXECUTE_NODE,
+    PYTHON_GENERATE_NODE,
     SCHEME_RECALL_NODE,
     SQL_EXECUTE_NODE,
     SQL_GENERATE_NODE,
@@ -21,6 +24,9 @@ from app.graph.nodes import (
     evidence_recall_node,
     feasibility_node,
     plan_execution_node,
+    python_analysis_node,
+    python_execution_node,
+    python_generation_node,
     schema_recall_node,
     sql_execution_node,
     sql_generation_node,
@@ -28,8 +34,8 @@ from app.graph.nodes import (
 )
 from app.graph.state import AgentState
 
-@lru_cache(maxsize=1)
 
+@lru_cache(maxsize=1)
 def build_graph():
     graph = StateGraph(AgentState)
     graph.add_node(EVIDENCE_RECALL_NODE, evidence_recall_node)
@@ -39,19 +45,19 @@ def build_graph():
     graph.add_node(PLAN_EXECUTE_NODE, plan_execution_node)
     graph.add_node(SQL_GENERATE_NODE, sql_generation_node)
     graph.add_node(SQL_EXECUTE_NODE, sql_execution_node)
+    graph.add_node(PYTHON_GENERATE_NODE, python_generation_node)
+    graph.add_node(PYTHON_EXECUTE_NODE, python_execution_node)
+    graph.add_node(PYTHON_ANALYZE_NODE, python_analysis_node)
 
     graph.add_edge(START, EVIDENCE_RECALL_NODE)
     graph.add_edge(EVIDENCE_RECALL_NODE, SCHEME_RECALL_NODE)
     graph.add_edge(SCHEME_RECALL_NODE, TABLE_RELATION_NODE)
     graph.add_edge(TABLE_RELATION_NODE, FEASIBILITY_ASSESSMENT_NODE)
-
     graph.add_conditional_edges(
         FEASIBILITY_ASSESSMENT_NODE,
         route_after_feasibility,
         {PLAN_EXECUTE_NODE: PLAN_EXECUTE_NODE, END_NODE: END},
     )
-    ## TODO seems redundant END_NODE: END
-
     graph.add_conditional_edges(
         PLAN_EXECUTE_NODE,
         route_after_plan_execution,
@@ -59,9 +65,7 @@ def build_graph():
     )
     graph.add_edge(SQL_GENERATE_NODE, SQL_EXECUTE_NODE)
     graph.add_edge(SQL_EXECUTE_NODE, PLAN_EXECUTE_NODE)
+    graph.add_edge(PYTHON_GENERATE_NODE, PYTHON_EXECUTE_NODE)
+    graph.add_edge(PYTHON_EXECUTE_NODE, PYTHON_ANALYZE_NODE)
+    graph.add_edge(PYTHON_ANALYZE_NODE, PLAN_EXECUTE_NODE)
     return graph.compile()
-
-
-
-
-

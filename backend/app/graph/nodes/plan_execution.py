@@ -1,4 +1,8 @@
-from app.graph.constants import END_NODE, SQL_GENERATE_NODE
+from app.graph.constants import (
+    END_NODE,
+    PYTHON_GENERATE_NODE,
+    SQL_GENERATE_NODE,
+)
 from app.graph.state import AgentState
 
 
@@ -12,5 +16,10 @@ async def plan_execution_node(state: AgentState) -> AgentState:
     step = steps[current_step - 1]
     # TODO redundant?
     tool = step.get("tool") or step.get("tool_to_use")
-    next_node = SQL_GENERATE_NODE if tool in {"sql", SQL_GENERATE_NODE} else END_NODE
+    if tool in {"sql", SQL_GENERATE_NODE}:
+        next_node = SQL_GENERATE_NODE
+    elif tool in {"python", PYTHON_GENERATE_NODE}:
+        next_node = PYTHON_GENERATE_NODE
+    else:
+        next_node = END_NODE
     return {"next_node": next_node, "current_step": current_step}
