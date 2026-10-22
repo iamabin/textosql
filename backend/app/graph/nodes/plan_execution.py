@@ -14,8 +14,8 @@ async def plan_execution_node(state: AgentState) -> AgentState:
     if current_step > len(steps):
         return {"next_node": END_NODE, "current_step":1}
     step = steps[current_step - 1]
-    # TODO redundant?
-    tool = step.get("tool") or step.get("tool_to_use")
+
+    tool = step.get("tool")
     if tool in {"sql", SQL_GENERATE_NODE}:
         next_node = SQL_GENERATE_NODE
     elif tool in {"python", PYTHON_GENERATE_NODE}:
