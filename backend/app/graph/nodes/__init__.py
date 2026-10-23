@@ -4,6 +4,7 @@ from app.graph.nodes.plan_execution import plan_execution_node
 from app.graph.nodes.python_analysis import python_analysis_node
 from app.graph.nodes.python_execution import python_execution_node
 from app.graph.nodes.python_generation import python_generation_node
+from app.graph.nodes.report_generation import report_generation_node
 from app.graph.nodes.schema_recall import schema_recall_node
 from app.graph.nodes.sql_execution import sql_execution_node
 from app.graph.nodes.sql_generation import sql_generation_node
@@ -20,4 +21,5 @@ __all__ = [
     "python_generation_node",
     "python_execution_node",
     "python_analysis_node",
+    "report_generation_node",
 ]

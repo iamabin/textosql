@@ -22,3 +22,4 @@ class AgentState(TypedDict, total=False):
     python_generation_result: dict[str, Any]
     python_execution_result: dict[str, Any]
     python_result: dict[str, Any]
+    report: str

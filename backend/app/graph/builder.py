@@ -10,6 +10,7 @@ from app.graph.constants import (
     PYTHON_ANALYZE_NODE,
     PYTHON_EXECUTE_NODE,
     PYTHON_GENERATE_NODE,
+    REPORT_GENERATOR_NODE,
     SCHEME_RECALL_NODE,
     SQL_EXECUTE_NODE,
     SQL_GENERATE_NODE,
@@ -27,6 +28,7 @@ from app.graph.nodes import (
     python_analysis_node,
     python_execution_node,
     python_generation_node,
+    report_generation_node,
     schema_recall_node,
     sql_execution_node,
     sql_generation_node,
@@ -48,6 +50,7 @@ def build_graph():
     graph.add_node(PYTHON_GENERATE_NODE, python_generation_node)
     graph.add_node(PYTHON_EXECUTE_NODE, python_execution_node)
     graph.add_node(PYTHON_ANALYZE_NODE, python_analysis_node)
+    graph.add_node(REPORT_GENERATOR_NODE, report_generation_node)
 
     graph.add_edge(START, EVIDENCE_RECALL_NODE)
     graph.add_edge(EVIDENCE_RECALL_NODE, SCHEME_RECALL_NODE)
@@ -68,4 +71,5 @@ def build_graph():
     graph.add_edge(PYTHON_GENERATE_NODE, PYTHON_EXECUTE_NODE)
     graph.add_edge(PYTHON_EXECUTE_NODE, PYTHON_ANALYZE_NODE)
     graph.add_edge(PYTHON_ANALYZE_NODE, PLAN_EXECUTE_NODE)
+    graph.add_edge(REPORT_GENERATOR_NODE, END)
     return graph.compile()
