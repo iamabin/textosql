@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     openai_api_key: str = "lm-studio"
     chat_model: str = "qwen/qwen3.6-35b-a3b"
     openai_timeout_seconds: float = 180.0
+    embedding_base_url: str = "http://127.0.0.1:1234/v1"
+    embedding_api_key: str = "lm-studio"
     embedding_model: str = "text-embedding-bge-large-en-v1.5"
     embedding_dimensions: int = 1024
 
@@ -21,9 +23,10 @@ class Settings(BaseSettings):
     python_docker_memory_limit: str = "512m"
     python_timeout_seconds: int = 60
 
-
-    model_config = SettingsConfigDict(env_file = ".env", env_file_encoding = "utf-8")
-
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).resolve().parents[2] / ".env.example",
+        env_file_encoding="utf-8",
+    )
 
 @lru_cache
 def get_settings() -> Settings:
