@@ -1,6 +1,8 @@
+
 from app.graph.constants import (
     END_NODE,
     PLAN_EXECUTE_NODE,
+    PLANNER_NODE,
     PYTHON_GENERATE_NODE,
     REPORT_GENERATOR_NODE,
     SQL_GENERATE_NODE,
@@ -12,7 +14,7 @@ from app.graph.state import AgentState
 def route_after_feasibility(state: AgentState) -> str:
     # TODO
     if state.get("feasibility", {}).get("answerable", False):
-        return PLAN_EXECUTE_NODE
+        return PLANNER_NODE
     return END_NODE
 
 
