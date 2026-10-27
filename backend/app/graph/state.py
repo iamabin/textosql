@@ -1,6 +1,11 @@
 from typing import Any, TypedDict
 
 
+class HumanFeedbackState(TypedDict, total=False):
+    approved: bool
+    feedback: str
+    next_node: str
+
 class AgentState(TypedDict, total=False):
     input: str
     database_id: str
@@ -17,6 +22,7 @@ class AgentState(TypedDict, total=False):
     current_step: int
     next_node: str
     execution_outputs: dict[str, Any]
+    human_feedback: HumanFeedbackState
     sql_generation_result: dict[str, Any]
     sql_execution_result: dict[str, Any]
     python_generation_result: dict[str, Any]
