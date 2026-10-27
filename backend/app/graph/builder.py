@@ -7,6 +7,7 @@ from app.graph.constants import (
     EVIDENCE_RECALL_NODE,
     FEASIBILITY_ASSESSMENT_NODE,
     PLAN_EXECUTE_NODE,
+    PLANNER_NODE,
     PYTHON_ANALYZE_NODE,
     PYTHON_EXECUTE_NODE,
     PYTHON_GENERATE_NODE,
@@ -25,6 +26,7 @@ from app.graph.nodes import (
     evidence_recall_node,
     feasibility_node,
     plan_execution_node,
+    planner_node,
     python_analysis_node,
     python_execution_node,
     python_generation_node,
@@ -44,6 +46,7 @@ def build_graph():
     graph.add_node(SCHEME_RECALL_NODE, schema_recall_node)
     graph.add_node(TABLE_RELATION_NODE, table_relation_node)
     graph.add_node(FEASIBILITY_ASSESSMENT_NODE, feasibility_node)
+    graph.add_node(PLANNER_NODE, planner_node)
     graph.add_node(PLAN_EXECUTE_NODE, plan_execution_node)
     graph.add_node(SQL_GENERATE_NODE, sql_generation_node)
     graph.add_node(SQL_EXECUTE_NODE, sql_execution_node)
@@ -59,8 +62,9 @@ def build_graph():
     graph.add_conditional_edges(
         FEASIBILITY_ASSESSMENT_NODE,
         route_after_feasibility,
-        {PLAN_EXECUTE_NODE: PLAN_EXECUTE_NODE, END_NODE: END},
+        {PLANNER_NODE: PLANNER_NODE, END_NODE: END},
     )
+    graph.add_edge(PLANNER_NODE, PLAN_EXECUTE_NODE)
     graph.add_conditional_edges(
         PLAN_EXECUTE_NODE,
         route_after_plan_execution,

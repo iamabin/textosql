@@ -1,6 +1,7 @@
 from app.graph.nodes.evidence_recall import evidence_recall_node
 from app.graph.nodes.feasibility import feasibility_node
 from app.graph.nodes.plan_execution import plan_execution_node
+from app.graph.nodes.planner import planner_node
 from app.graph.nodes.python_analysis import python_analysis_node
 from app.graph.nodes.python_execution import python_execution_node
 from app.graph.nodes.python_generation import python_generation_node
@@ -15,6 +16,7 @@ __all__ = [
     "schema_recall_node",
     "table_relation_node",
     "feasibility_node",
+    "planner_node",
     "plan_execution_node",
     "sql_generation_node",
     "sql_execution_node",
