@@ -4,7 +4,15 @@ from app.graph.state import AgentState
 from app.repositories.schema_repository import schema_repository
 
 async def table_relation_node(state:AgentState)-> AgentState:
-
+    """
+    1. Select tables: Combine table and column relevance scores, keep the highest
+       score for each table, and select the top six tables.
+    2. Load columns: Retrieve all column definitions for the selected tables.
+    3. Expand related tables: Use foreign keys to include tables that may be
+       needed for JOINs, and load their column definitions.
+    4. Save the schema: Store tables, columns, and foreign-key relationships
+       in the state for downstream planning and SQL generation.
+    """
     database_id = state.get("database_id", "")
     table_candidates = state.get("table_candidates", [])
     column_candidates = state.get("column_candidates", [])
@@ -78,6 +86,7 @@ async def table_relation_node(state:AgentState)-> AgentState:
         "columns": columns,
         "foreign_keys": foreign_keys,
     }
+    ## TODO redundant relation
 
     return {
         "table_relation": relation,

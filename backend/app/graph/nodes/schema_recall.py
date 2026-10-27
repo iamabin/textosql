@@ -3,10 +3,12 @@ from sqlalchemy.dialects.mssql.information_schema import columns
 from app.graph.state import AgentState
 from app.retrieval.vector_store import vector_store
 
-async def schema_recall_node(state: AgentState) -> AgentState:
-    # Retrieve candidate tables and columns relevant to the query
-    # within the selected database.
 
+async def schema_recall_node(state: AgentState) -> AgentState:
+    '''
+        Retrieve candidate tables and columns using the query
+        within the selected database.
+    '''
 
     database_id = state.get("database_id", "california_schools")
     query = state.get("rewrite_query", state.get("input", ""))
@@ -24,15 +26,13 @@ async def schema_recall_node(state: AgentState) -> AgentState:
         limit=30,
     )
 
-
-
     return {
-        "table_candidates": _normalize_table_docs(table_candidates),
-        "column_candidates": _normalize_column_docs(column_candidates),
+        "table_candidates": _tidyup_table_docs(table_candidates),
+        "column_candidates": _tidyup_column_docs(column_candidates),
     }
 
 
-def _normalize_table_docs(docs: list[dict]) -> list[dict]:
+def _tidyup_table_docs(docs: list[dict]) -> list[dict]:
     result = []
 
     for doc in docs:
@@ -50,7 +50,7 @@ def _normalize_table_docs(docs: list[dict]) -> list[dict]:
     return result
 
 
-def _normalize_column_docs(docs: list[dict]) -> list[dict]:
+def _tidyup_column_docs(docs: list[dict]) -> list[dict]:
     result = []
 
     for doc in docs:

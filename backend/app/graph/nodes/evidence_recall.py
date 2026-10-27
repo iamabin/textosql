@@ -11,7 +11,10 @@ from app.schemas.node_outputs import EvidenceQueryRewriteResult
 
 
 async def evidence_recall_node(state: AgentState) -> AgentState:
-
+    '''
+    This node involves first modifying the problem,
+    and then using the modified problem to search for evidence.
+    '''
     ##
     question = state["input"]
 
@@ -45,6 +48,16 @@ async def evidence_recall_node(state: AgentState) -> AgentState:
 
 
 async def _retrieve_evidence(rewrite_query: str, database_id: str) -> str:
+    """
+    Knowledge types used for evidence retrieval:
+
+    | Type              | Content                                      | Purpose                                      |
+    |-------------------|----------------------------------------------|----------------------------------------------|
+    | glossaryKnowledge | Business terms, field codes, and formulas    | Explain how business concepts map to data.   |
+    | questionKnowledge | Example questions with a knowledgeId link    | Retrieve matching SQL answers as references. |
+    """
+
+
     glossary_docs = await vector_store.search(
         database_id,
         "glossaryKnowledge",
