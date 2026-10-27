@@ -1,6 +1,6 @@
 from typing import Any
 
-# TODO need review
+# TODO need review seems not used yet
 def build_schema_prompt(
         schema_context: dict[str, Any] | None,
         database_id: str = "",
