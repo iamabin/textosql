@@ -12,7 +12,6 @@ from app.graph.state import AgentState
 
 
 def route_after_feasibility(state: AgentState) -> str:
-    # TODO
     if state.get("feasibility", {}).get("answerable", False):
         return PLANNER_NODE
     return END_NODE

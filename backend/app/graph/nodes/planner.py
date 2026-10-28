@@ -1,5 +1,6 @@
 import json
 
+
 from app.core.llm import chat_text_stream, json_schema_format, parse_model
 from app.core.prompt_loader import render_prompt
 from app.graph.constants import PLANNER_NODE
@@ -25,5 +26,6 @@ async def planner_node(state: AgentState) -> AgentState:
         chunks.append(chunk)
         await emit_node_stream(PLANNER_NODE, chunk)
     response = "".join(chunks)
-    plan = parse_model(response, Plan).to_state()
+    plan = parse_model(response, Plan).model_dump(exclude_none=True)
     return {"plan": plan, "current_step": 1, "execution_outputs": {}}
+
