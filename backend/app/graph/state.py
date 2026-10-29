@@ -29,3 +29,4 @@ class AgentState(TypedDict, total=False):
     python_execution_result: dict[str, Any]
     python_result: dict[str, Any]
     report: str
+    repair_count: int
