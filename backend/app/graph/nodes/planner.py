@@ -10,6 +10,8 @@ from app.schemas.plan import Plan
 from app.schemas.schema_context import build_schema_prompt
 
 async def planner_node(state: AgentState) -> AgentState:
+    feedback = state.get("human_feedback", {}).get("feedback", "")
+
     prompt = render_prompt(
         "planner.md",
         {
@@ -17,7 +19,7 @@ async def planner_node(state: AgentState) -> AgentState:
             "schema": build_schema_prompt(state.get("schema_context"), state.get("database_id", "")),
             "evidence": state.get("evidence", ""),
             "semantic_model": "",
-            "plan_validation_error": "",
+            "plan_validation_error": feedback,
             "format": json.dumps(Plan.model_json_schema(), ensure_ascii=False, indent=2),
         },
     )
@@ -27,5 +29,5 @@ async def planner_node(state: AgentState) -> AgentState:
         await emit_node_stream(PLANNER_NODE, chunk)
     response = "".join(chunks)
     plan = parse_model(response, Plan).model_dump(exclude_none=True)
-    return {"plan": plan, "current_step": 1, "execution_outputs": {}}
+    return {"plan": plan, "current_step": 1, "execution_outputs": {}, "human_feedback": {}}
 
