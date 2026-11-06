@@ -17,7 +17,7 @@ def route_after_feasibility(state: AgentState) -> str:
     return END_NODE
 
 def route_after_human_feedback(state: AgentState) -> str:
-    return state.get("human_feedback", {}).get("next_node", END_NODE)
+    return state.get("human_next_node", END_NODE)
 
 
 def route_after_plan_execution(state:AgentState) -> str:
