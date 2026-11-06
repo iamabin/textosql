@@ -20,6 +20,7 @@ class AgentState(TypedDict, total=False):
     feasibility: dict[str, Any]
     plan: dict[str, Any]
     current_step: int
+    repair_count: int
     next_node: str
     execution_outputs: dict[str, Any]
     human_feedback: HumanFeedbackState
@@ -29,4 +30,3 @@ class AgentState(TypedDict, total=False):
     python_execution_result: dict[str, Any]
     python_result: dict[str, Any]
     report: str
-    repair_count: int
