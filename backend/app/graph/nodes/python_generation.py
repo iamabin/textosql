@@ -9,7 +9,7 @@ from app.schemas.schema_context import build_schema_prompt
 async def python_generation_node(state: AgentState) -> AgentState:
 
     plan = state.get("plan", {})
-    step = plan.get("steps", [])[state.get("current_step", 1) - 1]
+    step = plan.get("execution_plan", [])[state.get("current_step", 1) - 1]
     instruction = step.get("instruction") or step.get("parameters", {}).get("instruction") or ""
     sample_input = state.get("sql_execution_result", {}).get("data", [])
     prompt = render_prompt(
