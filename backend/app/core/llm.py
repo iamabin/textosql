@@ -69,7 +69,7 @@ def strip_markdown_code(text: str) -> str:
     match = re.search(r"```[a-zA-Z0-9_-]*\s*(.*?)```", text, re.DOTALL)
     return match.group(1).strip() if match else text.strip()
 
-
+## TODO May redundant
 def extract_json_object(text: str) -> dict[str, Any]:
     cleaned = strip_markdown_code(text)
     decoder = json.JSONDecoder()
