@@ -36,16 +36,6 @@ async def chat_text(
     content = response.content
     return content if isinstance(content, str) else str(content)
 
-# TODO need review to understand
-async def chat_text_stream(
-        prompt: str,
-        temperature: float = 0.0,
-        response_format: dict[str, Any] | None = None,
-):
-    async for chunk in _chat_model(temperature, response_format).astream(prompt):
-        content = chunk.content
-        if content:
-            yield content if isinstance(content, str) else str(content)
 
 
 def json_schema_format(model_cls: type[BaseModel]) -> dict[str, Any]:
