@@ -3,7 +3,6 @@ from app.core.llm import chat_text
 from app.core.prompt_loader import render_prompt
 from app.graph.constants import PYTHON_ANALYZE_NODE
 from app.graph.state import AgentState
-from app.graph.streaming import emit_node_stream
 
 
 async def python_analysis_node(state: AgentState) -> AgentState:

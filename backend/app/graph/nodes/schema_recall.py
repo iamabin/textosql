@@ -1,4 +1,3 @@
-from sqlalchemy.dialects.mssql.information_schema import columns
 
 from app.graph.state import AgentState
 from app.retrieval.vector_store import vector_store

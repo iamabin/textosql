@@ -1,4 +1,3 @@
-from pathlib import Path
 
 from app.core.config import get_settings
 from app.datasets.bird_loader import database_path

@@ -3,7 +3,6 @@ from app.core.llm import chat_text, strip_markdown_code
 from app.core.prompt_loader import render_prompt
 from app.graph.constants import SQL_GENERATE_NODE
 from app.graph.state import AgentState
-from app.graph.streaming import emit_node_stream
 from app.schemas.schema_context import build_schema_prompt
 
 async def sql_generation_node(state: AgentState) -> AgentState:
