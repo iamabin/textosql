@@ -4,11 +4,12 @@ from typing import Any
 # TODO need review seems not used yet used in feasibility node
 
 def build_schema_prompt(
-        schema_context: dict[str, Any] | None,
+        schema_context: dict[str, Any]|None,
         database_id: str = "",
 ) -> str:
     """Build schema text directly from tables, their columns, and foreign keys."""
-
+    if schema_context is None:
+        return f"[DB_ID] {database_id}\n[Tables]\n(No schema available)"
     tables = schema_context.get("tables", [])
     foreign_keys = schema_context.get("foreign_keys", [])
 

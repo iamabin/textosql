@@ -1,5 +1,5 @@
 
-from app.core.llm import chat_text_stream, strip_markdown_code
+from app.core.llm import chat_text, strip_markdown_code
 from app.core.prompt_loader import render_prompt
 from app.graph.constants import SQL_GENERATE_NODE
 from app.graph.state import AgentState
@@ -22,16 +22,8 @@ async def sql_generation_node(state: AgentState) -> AgentState:
             "execution_description": instruction,
         },
     )
-    chunks: list[str] = []
-
-    ## TODO  need review
-    async for chunk in chat_text_stream(prompt):
-        chunks.append(chunk)
-        await emit_node_stream(SQL_GENERATE_NODE, chunk)
-    response = "".join(chunks)
-
+    response = await chat_text(prompt)
     sql = strip_markdown_code(response)
-
     return {
         "sql_generation_result": {
             "sql": sql,

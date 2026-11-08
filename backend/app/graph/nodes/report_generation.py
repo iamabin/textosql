@@ -1,6 +1,6 @@
 import json
 
-from app.core.llm import chat_text_stream
+from app.core.llm import chat_text
 from app.core.prompt_loader import render_prompt
 from app.graph.constants import REPORT_GENERATOR_NODE
 from app.graph.state import AgentState
@@ -28,11 +28,7 @@ async def report_generation_node(state: AgentState) -> AgentState:
         },
     )
 
-    chunks: list[str] = []
-    async for chunk in chat_text_stream(prompt, temperature=0.2):
-        chunks.append(chunk)
-        await emit_node_stream(REPORT_GENERATOR_NODE, chunk)
-    report = "".join(chunks).strip()
+    report = (await chat_text(prompt, temperature=0.2)).strip()
     outputs = dict(state.get("execution_outputs", {}))
     outputs[f"step_{state.get('current_step', 1)}"] = {"type": "report", "result": report}
     return {"report": report, "execution_outputs": outputs, "current_step": state.get("current_step", 1) + 1}

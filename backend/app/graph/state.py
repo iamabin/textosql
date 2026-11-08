@@ -29,7 +29,6 @@ class AgentState(TypedDict, total=False):
     python_execution_result: dict[str, Any]
     python_result: dict[str, Any]
     report: str
-    errors: list[dict[str, Any]]
 
 
 NodeStatus = Literal["pending", "running", "success", "error", "input_required"]

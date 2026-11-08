@@ -1,4 +1,4 @@
-from app.core.llm import chat_text_stream
+from app.core.llm import chat_text
 
 from app.core.prompt_loader import render_prompt
 from app.graph.constants import PYTHON_ANALYZE_NODE
@@ -16,11 +16,7 @@ async def python_analysis_node(state: AgentState) -> AgentState:
             "user_query": state.get("rewrite_query", state.get("input", "")),
         },
     )
-    chunks: list[str] = []
-    async for chunk in chat_text_stream(prompt):
-        chunks.append(chunk)
-        await emit_node_stream(PYTHON_ANALYZE_NODE, chunk)
-    summary = "".join(chunks).strip()
+    summary = (await chat_text(prompt)).strip()
     result = {"summary": summary, "data": python_output}
     outputs = dict(state.get("execution_outputs", {}))
     outputs[f"step_{current_step}_analysis"] = summary
