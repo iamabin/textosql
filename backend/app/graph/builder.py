@@ -43,7 +43,6 @@ from app.graph.nodes import (
 )
 from app.graph.state import AgentState
 
-_CHECKPOINTER = MemorySaver()
 
 
 @lru_cache(maxsize=1)
@@ -90,6 +89,6 @@ def build_graph():
     graph.add_edge(PYTHON_ANALYZE_NODE, PLAN_EXECUTE_NODE)
     graph.add_edge(REPORT_GENERATOR_NODE, END)
     return graph.compile(
-        checkpointer=_CHECKPOINTER,
+        checkpointer=MemorySaver(),
         interrupt_before=[HUMAN_FEEDBACK_NODE],
     )

@@ -2,7 +2,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from app.graph.state import NodeStatus
-# TODO why?
+# prepare the data for frontend
 class NodeEvent(BaseModel):
     type: str = "node_update"
     node: str
