@@ -1,7 +1,7 @@
 from typing import Any, Literal, TypedDict
 
 
-class AgentState(TypedDict, total=False):
+class AgentState(TypedDict, total=False): # dict has types
     input: str
     database_id: str
     thread_id: str
