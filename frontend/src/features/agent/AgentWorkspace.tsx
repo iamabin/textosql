@@ -18,9 +18,15 @@ export function AgentWorkspace() {
         setErrorMessage(undefined)
         setEvents([])
         try {
-            await streamChat(message, databaseId, (event) => {
-                setEvents((current) => [...current, event])
-            })
+            await streamChat(
+                message,
+                databaseId,
+                (event) => {
+                    setEvents(
+                        (current) => [...current, event]
+                    )
+                }
+            )
         } catch (error) {
             setErrorMessage(error instanceof Error ? error.message : String(error))
         } finally {
@@ -37,12 +43,12 @@ export function AgentWorkspace() {
             </header>
             <section className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="grid gap-3 md:grid-cols-[1fr_220px_auto]">
-          <textarea
-              aria-label="question"
-              className="min-h-20 resize-none rounded-md border border-slate-300 p-3 text-sm"
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-          />
+                    <textarea
+                          aria-label="question"
+                          className="min-h-20 resize-none rounded-md border border-slate-300 p-3 text-sm"
+                          value={message}
+                          onChange={(event) => setMessage(event.target.value)}
+                    />
                     <input
                         aria-label="database"
                         className="h-11 rounded-md border border-slate-300 px-3 text-sm"
@@ -62,10 +68,10 @@ export function AgentWorkspace() {
             </section>
             <section className="space-y-2">
                 <h2 className="text-sm font-semibold text-slate-800">orignal event（{events.length}）</h2>
-                {events.map((event, index) => (
+                {events.map((event, index) => ( // event auto get each value from events one by one
                     <pre key={index} className="overflow-auto rounded-md bg-slate-950 p-3 text-xs text-slate-100">
-            {JSON.stringify(event, null, 2)}
-          </pre>
+                        {JSON.stringify(event, null, 2)}
+                    </pre>
                 ))}
             </section>
         </main>
