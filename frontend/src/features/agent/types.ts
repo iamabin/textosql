@@ -12,10 +12,14 @@ export const DATA_AGENT_NODE_ORDER = [
   'PYTHON_EXECUTE_NODE',
   'PYTHON_ANALYZE_NODE',
   'REPORT_GENERATOR_NODE',
-] as const
+] as const // convert to readonly tuple
 
 export const DATA_AGENT_STATUS =[
-    'pending' , 'running' , 'success' , 'error' , 'input_required'
+    'pending' ,
+    'running' ,
+    'success' ,
+    'error' ,
+    'input_required'
 
 
 ] as const
@@ -41,3 +45,9 @@ export interface CompletedEvent {
 
 export type AgentEvent = NodeEvent | CompletedEvent | { type: 'error'; message: string }
 
+export interface NodeSnapshot {
+    node: AgentNode
+    status: NodeStatus
+    content: string
+    data: Record<string, unknown>
+}
