@@ -3,6 +3,8 @@ from functools import lru_cache
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
+
+
 from app.graph.constants import (
     END_NODE,
     EVIDENCE_RECALL_NODE,
@@ -92,3 +94,9 @@ def build_graph():
         checkpointer=MemorySaver(),
         interrupt_before=[HUMAN_FEEDBACK_NODE],
     )
+
+
+if __name__== "__main__":
+    app = build_graph()
+    with open("graph.png", "wb") as f:
+        f.write(app.get_graph().draw_mermaid_png())
