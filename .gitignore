@@ -6,7 +6,6 @@
 /freeze_target.py
 /materialize.py
 /preflight.py
-/README.md
 /verify.py
 /verify_cp05_10.py
 /verify_cp11_18.py

@@ -23,4 +23,4 @@ async def python_generation_node(state: AgentState) -> AgentState:
     )
     response = await chat_text(prompt)
     code = strip_markdown_code(response)
-    return {"python_generation_result": {"code": code, "explanation": f"Python 分析步骤：{instruction}"}}
+    return {"python_generation_result": {"code": code, "explanation": f"Python analysis steps：{instruction}"}}

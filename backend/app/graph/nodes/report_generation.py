@@ -12,7 +12,7 @@ async def report_generation_node(state: AgentState) -> AgentState:
         {
             "json_example": json.dumps(
                 {
-                    "title": {"text": "SQL 执行结果"},
+                    "title": {"text": "SQL execution results"},
                     "tooltip": {"trigger": "axis"},
                     "xAxis": {"type": "category", "data": ["A", "B"]},
                     "yAxis": {"type": "value"},

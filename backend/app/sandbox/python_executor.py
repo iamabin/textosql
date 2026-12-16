@@ -19,7 +19,7 @@ def execute_python(code: str, input_json: str = "[]", timeout_seconds: int | Non
     if mode != "docker":
         result["stderr"] = f"Unsupported python sandbox mode: {mode}"
         return result
-    # 检查 Docker CLI 是否可用
+    # check if docker is usebale
     try:
         docker_check = subprocess.run(
             ["docker", "--version"],
